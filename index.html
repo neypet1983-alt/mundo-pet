@@ -5,214 +5,78 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>MUNDO PET</title>
-
 <style>
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
-
-body {
-  font-family: Arial, sans-serif;
-  background: #f4f7f3;
-  color: #20352b;
-}
-
-header {
-  background: #173f30;
-  color: white;
-  padding: 25px 20px;
-}
-
-header h1 {
-  font-size: 28px;
-  letter-spacing: 1px;
-}
-
-header p {
-  margin-top: 8px;
-  color: #d5e8dc;
-}
-
-main {
-  padding: 20px;
-  max-width: 850px;
-  margin: auto;
-}
-
-.search {
-  width: 100%;
-  padding: 15px;
-  border: 1px solid #ccd8ce;
-  border-radius: 12px;
-  font-size: 16px;
-  margin-bottom: 25px;
-}
-
-h2 {
-  margin-bottom: 15px;
-  font-size: 21px;
-}
-
-.grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 12px;
-}
-
-.item {
-  background: white;
-  padding: 20px 12px;
-  border-radius: 14px;
-  text-align: center;
-  border: 1px solid #e0e9e1;
-  cursor: pointer;
-  font-size: 15px;
-  font-weight: bold;
-}
-
-.item span {
-  display: block;
-  font-size: 30px;
-  margin-bottom: 10px;
-}
-
-.item:active {
-  background: #dceee2;
-}
-
-.banner {
-  background: #dcece0;
-  padding: 22px;
-  border-radius: 15px;
-  margin: 25px 0;
-}
-
-.banner h2 {
-  color: #173f30;
-}
-
-.banner p {
-  line-height: 1.5;
-}
-
-button {
-  background: #24764c;
-  color: white;
-  border: none;
-  padding: 12px 18px;
-  border-radius: 9px;
-  margin-top: 12px;
-  font-size: 15px;
-}
-
-footer {
-  text-align: center;
-  padding: 25px;
-  color: #68766d;
-}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial;background:#f4f7f3;color:#20352b}
+header{background:#173f30;color:white;padding:24px}
+main{max-width:850px;margin:auto;padding:20px}
+.card{background:white;padding:20px;border-radius:14px;margin:15px 0}
+input,select{width:100%;padding:14px;margin:8px 0;border:1px solid #ccd8ce;border-radius:9px;font-size:16px}
+button{background:#24764c;color:white;border:0;padding:13px 18px;border-radius:9px;margin:6px 3px;font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.item{background:white;padding:20px 10px;text-align:center;border-radius:12px}
+.hidden{display:none}
 </style>
 </head>
-
 <body>
 
 <header>
-  <h1>🐾 MUNDO PET</h1>
-  <p>Tudo para o mundo pet. Em um só lugar.</p>
+<h1>🐾 MUNDO PET</h1>
+<p>Tudo para o mundo pet. Em um só lugar.</p>
 </header>
 
 <main>
+<section id="acesso" class="card">
+<h2>Entre no MUNDO PET</h2>
+<input id="email" type="email" placeholder="Seu e-mail">
+<input id="senha" type="password" placeholder="Sua senha">
 
-<input
-  class="search"
-  id="busca"
-  type="search"
-  placeholder="O que você procura?"
->
+<select id="tipo">
+<option value="tutor">Tutor de pet</option>
+<option value="profissional">Profissional</option>
+<option value="empresa">Empresa</option>
+</select>
 
-<h2>Explore o MUNDO PET</h2>
+<button onclick="cadastrar()">Criar minha conta</button>
+<button onclick="entrar()">Entrar</button>
+<p id="mensagem"></p>
+</section>
 
-<div class="grid" id="categorias">
-
-<div class="item" data-name="banho e tosa">
-<span>✂️</span>Banho e Tosa
+<section id="inicio" class="hidden">
+<div class="card">
+<h2>Bem-vindo ao MUNDO PET!</h2>
+<p>Encontre tudo para seu animal de estimação.</p>
+<button onclick="sair()">Sair da conta</button>
 </div>
 
-<div class="item" data-name="veterinários">
-<span>🩺</span>Veterinários
+<h2>Explore nossos serviços</h2>
+<div class="grid">
+<div class="item">✂️<br>Banho e Tosa</div>
+<div class="item">🩺<br>Veterinários</div>
+<div class="item">💼<br>Empregos</div>
+<div class="item">🏪<br>Pet Shops</div>
+<div class="item">🏭<br>Atacadistas</div>
+<div class="item">🚚<br>Fornecedores</div>
+<div class="item">🐕<br>Adestramento</div>
+<div class="item">❤️<br>Adoção</div>
 </div>
-
-<div class="item" data-name="profissionais empregos">
-<span>💼</span>Empregos
-</div>
-
-<div class="item" data-name="pet shops lojas">
-<span>🏪</span>Pet Shops
-</div>
-
-<div class="item" data-name="atacadistas">
-<span>🏭</span>Atacadistas
-</div>
-
-<div class="item" data-name="fornecedores distribuidores">
-<span>🚚</span>Fornecedores
-</div>
-
-<div class="item" data-name="adestramento">
-<span>🐕</span>Adestramento
-</div>
-
-<div class="item" data-name="adoção">
-<span>❤️</span>Adoção
-</div>
-
-</div>
-
-<div class="banner">
-<h2>É profissional do mercado pet?</h2>
-<p>
-Encontre oportunidades, divulgue seus serviços
-e conecte-se com empresas.
-</p>
-<button onclick="alert('Cadastro profissional: em breve!')">
-Área profissional
-</button>
-</div>
-
-<div class="banner">
-<h2>Tem uma empresa pet?</h2>
-<p>
-Cadastre sua empresa e encontre clientes,
-profissionais e fornecedores.
-</p>
-<button onclick="alert('Cadastro empresarial: em breve!')">
-Área empresarial
-</button>
-</div>
-
+</section>
 </main>
 
-<footer>
-🐾 MUNDO PET © 2026
-<br><br>
-Conectando todo o universo pet.
-</footer>
-
 <script>
-const busca = document.getElementById("busca");
-const itens = document.querySelectorAll(".item");
-
-busca.addEventListener("input", function() {
-  const texto = this.value.toLowerCase();
-
-  itens.forEach(function(item) {
-    item.style.display =
-      item.dataset.name.includes(texto)
-      ? "block"
-      : "none";
-  });
-});
+  const SUPABASE_URL = "https://gnlziqanuvvmurjxglof.supabase.co/rest/v1/";
+function cadastrar(){
+document.getElementById("mensagem").innerText =
+"Cadastro será ativado após conectar o Supabase.";
+}
+function entrar(){
+document.getElementById("mensagem").innerText =
+"Login será ativado após conectar o Supabase.";
+}
+function sair(){
+document.getElementById("inicio").classList.add("hidden");
+document.getElementById("acesso").classList.remove("hidden");
+}
 </script>
 
 </body>
