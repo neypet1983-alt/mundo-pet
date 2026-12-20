@@ -85,6 +85,7 @@ async function cadastrar() {
     : "Cadastro realizado! Confira seu e-mail para confirmar a conta.";
 }
 
+
 async function entrar() {
   const email = document.getElementById("email").value;
   const senha = document.getElementById("senha").value;
@@ -109,6 +110,18 @@ async function sair() {
   document.getElementById("inicio").classList.add("hidden");
   document.getElementById("acesso").classList.remove("hidden");
 }
+
+async function verificarSessao() {
+  const { data: { session } } = await db.auth.getSession();
+
+  if (session) {
+    document.getElementById("acesso").classList.add("hidden");
+    document.getElementById("inicio").classList.remove("hidden");
+  }
+}
+
+verificarSessao();
+
 </script>
 
 </body>
